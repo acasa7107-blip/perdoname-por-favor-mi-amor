@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ximena, perdóname por favor 🤍</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0047ab, #1e50a2, #4169e1, #0047ab);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7.5vw, 4.8rem);
+      margin-bottom: 2rem;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      text-align: center;
+      line-height: 1.2;
+      max-width: 95%;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3.5rem;
+      justify-content: center;
+      align-items: center;
+      margin: 2.5rem 0;
+    }
+
+    button {
+      font-size: 1.7rem;
+      font-weight: 700;
+      padding: 1.2rem 3rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      user-select: none;
+    }
+
+    #yes {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      transform: scale(1);
+      border: 3px solid #ffffff80;
+    }
+
+    #yes:hover {
+      background: #c7d2fe;
+      transform: scale(1.12);
+      box-shadow: 0 15px 40px rgba(165,180,252,0.6);
+    }
+
+    #no {
+      background: #991b1b;
+      color: white;
+    }
+
+    #no:hover {
+      background: #7f1d1d;
+      transform: scale(1.1);
+    }
+
+    .final-message {
+      font-size: 1.45rem;
+      line-height: 1.7;
+      margin-top: 2.5rem;
+      text-align: center;
+      max-width: 90%;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1.2s ease;
+    }
+
+    .final-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .heart {
+      font-size: 5rem;
+      margin-top: 2rem;
+      animation: latir 2s infinite;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .heart.show {
+      opacity: 1;
+    }
+
+    @keyframes latir {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @media (max-width: 520px) {
+      .buttons {
+        flex-direction: column;
+        gap: 4.5rem;
+      }
+      button {
+        font-size: 2rem;
+        padding: 1.4rem 4rem;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 9vw, 4.5rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="pregunta">Ximena perdóname por favor</h1>
+
+  <div class="buttons">
+    <button id="yes">sipi🤍</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="final-message" id="mensajeFinal">
+    Gracias mi amor Ximena neta perdón<br><br>
+    te prometo que no fui yo mi vida<br>
+    te amo demasiado ni si quiera hablo con otras niñas amor<br>
+    te amo demasiado neta se que no soy el mejor novio que puedes conseguir<br>
+    pero perdóname voy a mejorar por ti amor encerio<br>
+    perdóname no quiero que estés enojada conmigo mi amor 😞🤍
+  </div>
+
+  <div class="heart" id="corazon">🤍</div>
+
+  <script>
+    const pregunta = document.getElementById('pregunta');
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const mensajeFinal = document.getElementById('mensajeFinal');
+    const corazon = document.getElementById('corazon');
+
+    const mensajes = [
+      "Ximena perdóname por favor",
+      "porfavor perdón",
+      "neta Ximena hago lo que quieras encerio 😞",
+      "neta amor perdón"
+    ];
+
+    let contador = 0;
+    let escala = 1;
+
+    yesBtn.addEventListener('click', () => {
+      if (contador < mensajes.length - 1) {
+        // Avanzamos al siguiente mensaje
+        contador++;
+        pregunta.textContent = mensajes[contador];
+
+        // Hacemos crecer el botón sipi
+        escala += 0.45;
+        yesBtn.style.transform = `scale(${escala})`;
+        yesBtn.style.padding = `${1.2 + escala * 0.35}rem ${3 + escala * 0.6}rem`;
+      } else {
+        // Último clic → mostramos el mensaje final
+        pregunta.style.display = 'none';
+        noBtn.style.display = 'none';
+        mensajeFinal.classList.add('show');
+        corazon.classList.add('show');
+        
+        yesBtn.textContent = "Gracias mi amor 🤍";
+        yesBtn.style.transform = 'scale(1.9)';
+        yesBtn.style.background = '#e0f2fe';
+        yesBtn.style.color = '#1e40af';
+        yesBtn.disabled = true;
+      }
+    });
+
+    // Reacción del botón No (opcional, para que sea más dinámico)
+    noBtn.addEventListener('click', () => {
+      noBtn.textContent = "😞";
+      setTimeout(() => {
+        noBtn.textContent = "No";
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
